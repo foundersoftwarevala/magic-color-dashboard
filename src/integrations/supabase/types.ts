@@ -24,6 +24,7 @@ export type Database = {
           role_label: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           conversation_id: string
           favorite?: boolean
@@ -62,6 +63,7 @@ export type Database = {
           reference_code: string | null
           subject: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -95,6 +97,7 @@ export type Database = {
           size_bytes: number
           storage_path: string
         }
+        ComputedFields: never
         Insert: {
           conversation_id: string
           created_at?: string
@@ -143,6 +146,7 @@ export type Database = {
           pinned: boolean
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           message_id: string
@@ -171,6 +175,7 @@ export type Database = {
           message_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           message_id: string
@@ -198,6 +203,7 @@ export type Database = {
           message_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           emoji: string
@@ -227,6 +233,7 @@ export type Database = {
           read_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           delivered_at?: string
           message_id: string
@@ -260,6 +267,7 @@ export type Database = {
           parent_id: string | null
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string
           client_ref?: string | null
@@ -309,6 +317,7 @@ export type Database = {
           presence: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_path?: string | null
           created_at?: string
@@ -338,6 +347,7 @@ export type Database = {
           permission: string
           role: Database["public"]["Enums"]["app_role"]
         }
+        ComputedFields: never
         Insert: {
           permission: string
           role: Database["public"]["Enums"]["app_role"]
@@ -355,6 +365,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -379,6 +390,7 @@ export type Database = {
           updated_at: string
           value: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           delta_pct?: number
@@ -416,6 +428,7 @@ export type Database = {
           tags: string[]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           category?: string
