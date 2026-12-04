@@ -22,7 +22,7 @@ export function Sidebar({ role, activeModule, onSelectModule }: Props) {
   const isReseller = role.key === "reseller";
 
   return (
-    <aside className="hidden lg:flex w-64 shrink-0 flex-col bg-sidebar text-sidebar-foreground border-r border-border">
+    <aside className="hidden md:flex w-64 shrink-0 flex-col bg-sidebar text-sidebar-foreground border-r border-border">
       <div className="px-5 pt-5 pb-4 border-b border-border">
         <div className="flex items-center gap-2.5">
           <img

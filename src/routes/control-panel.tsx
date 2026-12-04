@@ -1,9 +1,10 @@
 // @ts-nocheck
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Search, LayoutGrid } from "lucide-react";
+import { Search, LayoutGrid, Menu, X } from "lucide-react";
 import logoAsset from "@/assets/softwarevala-logo-official.jpg.asset.json";
 import { MODULES } from "@/lib/module-switch";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/control-panel")({
   ssr: false,
@@ -27,6 +28,7 @@ const ACTIVE_MODULE_KEY = "cp:active-module";
 function ControlPanel() {
   const navigate = useNavigate();
   const listRef = useRef<HTMLDivElement | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [q, setQ] = useState(() => {
     try { return sessionStorage.getItem(Q_KEY) ?? ""; } catch { return ""; }
   });
@@ -53,6 +55,7 @@ function ControlPanel() {
     : MODULES;
 
   const open = (path: string) => {
+    setMobileOpen(false);
     persistScroll();
     const module = MODULES.find((item) => item.path === path);
     try {
@@ -64,7 +67,7 @@ function ControlPanel() {
   return (
     <div className="flex min-h-screen w-full bg-background text-foreground">
       {/* Control Panel sidebar — the ONLY sidebar on this screen */}
-      <aside className="flex w-20 shrink-0 flex-col border-r border-border bg-sidebar text-sidebar-foreground sm:w-64">
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-border bg-sidebar text-sidebar-foreground md:flex">
         <div className="flex items-center gap-2.5 border-b border-border px-5 pb-4 pt-5">
           <img src={logoAsset.url} alt="Software Vala" className="h-10 w-10 rounded-full object-cover ring-2 ring-[oklch(0.45_0.2_260)]/60" />
           <div className="hidden min-w-0 sm:block">
@@ -90,6 +93,16 @@ function ControlPanel() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-border bg-background/80 px-4 backdrop-blur lg:px-6">
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={() => setMobileOpen(true)}
+            aria-label="Open module sidebar"
+            aria-expanded={mobileOpen}
+            className="md:hidden"
+          >
+            <Menu className="h-4 w-4" />
+          </Button>
           <LayoutGrid className="h-4 w-4 text-brand" />
           <h1 className="text-sm font-semibold">Control Panel</h1>
           <div className="relative ml-auto w-full max-w-sm">
@@ -102,6 +115,45 @@ function ControlPanel() {
             />
           </div>
         </header>
+
+        {mobileOpen && (
+          <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Module sidebar">
+            <Button
+              variant="ghost"
+              className="absolute inset-0 h-full w-full rounded-none bg-background/70 backdrop-blur-sm"
+              onClick={() => setMobileOpen(false)}
+              aria-label="Close module sidebar"
+            />
+            <aside className="absolute inset-y-0 left-0 z-10 flex w-[288px] max-w-[88vw] flex-col border-r border-border bg-sidebar text-sidebar-foreground shadow-xl">
+              <div className="flex h-16 shrink-0 items-center gap-3 border-b border-border px-4">
+                <img src={logoAsset.url} alt="Software Vala" className="h-9 w-9 rounded-full object-cover" />
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-sm font-semibold">Software Vala</div>
+                  <div className="text-xs text-muted-foreground">Control Panel</div>
+                </div>
+                <Button variant="outline" size="icon" onClick={() => setMobileOpen(false)} aria-label="Close module sidebar">
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
+              <nav aria-label="Available modules" className="min-h-0 flex-1 overflow-y-auto p-3">
+                <div className="space-y-1">
+                  {items.map((m) => (
+                    <button
+                      key={m.path}
+                      onClick={() => open(m.path)}
+                      className="flex min-h-10 w-full items-center rounded-md px-3 py-2 text-left text-sm text-sidebar-foreground/85 transition hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                    >
+                      <span className="truncate">{m.label}</span>
+                    </button>
+                  ))}
+                  {items.length === 0 && (
+                    <div className="px-3 py-4 text-sm text-muted-foreground">No module matches “{q}”.</div>
+                  )}
+                </div>
+              </nav>
+            </aside>
+          </div>
+        )}
 
         <main className="flex-1 px-4 py-6 lg:px-6">
           <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

@@ -5,3 +5,4 @@
 - [x] Verify uploaded Command Center live-data specification against the running module
 
 - [ ] Add protected AI Gateway alert explainer to Control Center and verify it
+- [ ] Restore clear sidebar navigation across module dashboards and verify desktop/mobile access

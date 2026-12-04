@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- All `/m/$module` dashboards use a shared role-switch sidebar with a desktop rail and mobile drawer so users can reach every dashboard from any module.
