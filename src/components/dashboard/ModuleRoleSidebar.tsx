@@ -42,7 +42,9 @@ export function ModuleRoleSidebar({ activeRole }: ModuleRoleSidebarProps) {
           className="flex min-w-0 flex-1 items-center gap-3"
           aria-label="Back to Control Panel"
         >
-          <img src={logoAsset.url} alt="Software Vala" className="h-9 w-9 shrink-0 rounded-full object-cover" />
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-sidebar-accent text-sidebar-primary">
+            <LayoutGrid className="h-4 w-4" aria-hidden="true" />
+          </span>
           <span className="min-w-0">
             <span className="block truncate text-sm font-semibold text-sidebar-foreground">Control Panel</span>
             <span className="block text-xs text-muted-foreground">All dashboards</span>

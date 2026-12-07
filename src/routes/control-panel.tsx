@@ -2,7 +2,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Search, LayoutGrid, Menu, X } from "lucide-react";
-import logoAsset from "@/assets/softwarevala-logo-official.jpg.asset.json";
 import { MODULES } from "@/lib/module-switch";
 import { Button } from "@/components/ui/button";
 
@@ -69,7 +68,9 @@ function ControlPanel() {
       {/* Control Panel sidebar — the ONLY sidebar on this screen */}
       <aside className="hidden w-64 shrink-0 flex-col border-r border-border bg-sidebar text-sidebar-foreground md:flex">
         <div className="flex items-center gap-2.5 border-b border-border px-5 pb-4 pt-5">
-          <img src={logoAsset.url} alt="Software Vala" className="h-10 w-10 rounded-full object-cover ring-2 ring-[oklch(0.45_0.2_260)]/60" />
+          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-sidebar-accent text-sidebar-primary">
+            <LayoutGrid className="h-5 w-5" aria-hidden="true" />
+          </div>
           <div className="hidden min-w-0 sm:block">
             <div className="truncate text-sm font-bold leading-tight tracking-tight">Software Vala™</div>
             <div className="truncate text-[10px] uppercase tracking-[0.18em] text-muted-foreground">Control Panel</div>
@@ -126,7 +127,9 @@ function ControlPanel() {
             />
             <aside className="absolute inset-y-0 left-0 z-10 flex w-[288px] max-w-[88vw] flex-col border-r border-border bg-sidebar text-sidebar-foreground shadow-xl">
               <div className="flex h-16 shrink-0 items-center gap-3 border-b border-border px-4">
-                <img src={logoAsset.url} alt="Software Vala" className="h-9 w-9 rounded-full object-cover" />
+                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-sidebar-accent text-sidebar-primary">
+                  <LayoutGrid className="h-4 w-4" aria-hidden="true" />
+                </div>
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-sm font-semibold">Software Vala</div>
                   <div className="text-xs text-muted-foreground">Control Panel</div>
