@@ -6,3 +6,4 @@
 
 - [ ] Add protected AI Gateway alert explainer to Control Center and verify it
 - [x] Restore clear sidebar navigation across module dashboards and verify desktop/mobile access
+- [ ] Add authenticated Work Place workflow workspace with bounded AI drafting (in progress)

@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - All `/m/$module` dashboards use a shared role-switch sidebar with a desktop rail and mobile drawer so users can reach every dashboard from any module.
+- Work Place is an authenticated top-level workspace with browser-local drafts; agent requests use an authenticated server function and return suggestions only, because the app must not expose arbitrary host commands or unscoped mutations.
